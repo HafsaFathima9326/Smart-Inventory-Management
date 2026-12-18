@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Inventory System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Smart Inventory System</h1>
+
+    <h3>Add Product</h3>
+    <form action="/add">
+        ID <input type="number" name="id" required>
+        Name <input type="text" name="name" required>
+        Qty <input type="number" name="q" required>
+        Price <input type="number" step="0.01" name="price" required>
+        Rack <input type="number" name="rack" required>
+        Row <input type="number" name="row" required>
+        Col <input type="number" name="col" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Search by ID</h3>
+    <form id="searchForm">
+        ID <input type="number" id="searchId" required>
+        <button type="submit">Search</button>
+        <a href="/">Show All</a>
+    </form>
+
+    <h3>Products</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Qty</th><th>Price</th>
+                <th>Rack</th><th>Row</th><th>Col</th><th>Delete</th><th>Update</th>
+            </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+    </table>
+
+    <script>
+        function loadRows(filterId = "") {
+            const url = filterId ? `/api/items?id=${filterId}` : "/api/items";
+            fetch(url).then(r => r.text()).then(text => {
+                const tbody = document.getElementById("rows");
+                tbody.innerHTML = "";
+                text.trim().split("\n").filter(Boolean).forEach(line => {
+                    const [id, name, q, price, rack, row, col] = line.split("|");
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${id}</td><td>${name}</td><td>${q}</td><td>${price}</td>
+                            <td>${rack}</td><td>${row}</td><td>${col}</td>
+                            <td><a href="/delete?id=${id}">Delete</a></td>
+                            <td>
+                                <form action="/update" class="inline">
+                                    <input type="hidden" name="id" value="${id}">
+                                    <input class="small" type="number" name="q" value="${q}">
+                                    <input class="small" type="number" step="0.01" name="price" value="${price}">
+                                    <input class="small" type="number" name="rack" value="${rack}">
+                                    <input class="small" type="number" name="row" value="${row}">
+                                    <input class="small" type="number" name="col" value="${col}">
+                                    <button type="submit">Update</button>
+                                </form>
+                            </td>
+                        </tr>`;
+                });
+            });
+        }
+
+        document.getElementById("searchForm").addEventListener("submit", e => {
+            e.preventDefault();
+            loadRows(document.getElementById("searchId").value);
+        });
+
+        loadRows();
+    </script>
+</body>
+</html>

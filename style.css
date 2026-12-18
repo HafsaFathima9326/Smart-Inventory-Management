@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px 40px;
+    background: #f8faff;
+}
+
+h1 {
+    text-align: center;
+    color: #1d3f8a;
+}
+
+h3 {
+    margin-top: 20px;
+}
+
+form:not(.inline) {
+    background: #ffffff;
+    padding: 12px;
+    border: 1px solid #dce3f0;
+}
+
+.inline {
+    display: inline;
+}
+
+input {
+    padding: 5px;
+    margin-right: 6px;
+}
+
+.small {
+    width: 60px;
+}
+
+button {
+    background: #1d3f8a;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th, td {
+    border: 1px solid #d0d7de;
+    padding: 8px;
+}
+
+th {
+    background: #eef3fc;
+}
